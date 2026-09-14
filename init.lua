@@ -36,30 +36,6 @@ vim.keymap.set('n', '<C-p>', builtin.find_files, {})
 vim.keymap.set('n', '<leader>fg', builtin.live_grep, {})
 vim.keymap.set('n', '<leader>fd', '<cmd>Telescope diagnostics<cr>', { desc = 'Find diagnostics' })
 
--- Treesitter
-require'nvim-treesitter'.setup {
-  -- Directory to install parsers and queries to (prepended to `runtimepath` to have priority)
-  install_dir = vim.fn.stdpath('data') .. '/site',
-  sync_install = false,
-
-  -- Automatically install missing parsers when entering a buffer
-  auto_install = false,
-
-  highlight = {
-    enable = true, -- Enable Treesitter highlighting
-    additional_vim_regex_highlighting = false,
-  },
-  indent = { enable = true },
-}
-
-require'nvim-treesitter'.install { 'rust', 'javascript', 'typescript', 'dart', 'typescriptreact', 'html' }
-
--- Force treesitter to start on typescript
-vim.api.nvim_create_autocmd('FileType', {
-  pattern = { "typescript", "tsx", "javascript", "lua", "typescriptreact" },
-  callback = function() vim.treesitter.start() end,
-})
-
 -- Flutter telescope keymaps
 vim.keymap.set('n', '<leader>flut', '<cmd>Telescope flutter commands<cr>', { desc = 'Flutter commands' })
 
