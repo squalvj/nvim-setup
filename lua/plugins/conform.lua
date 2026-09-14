@@ -11,6 +11,7 @@ return {
       javascript = { "prettier" },
       javascriptreact = { "prettier" },
       astro = { "prettier" },
+      html = { "prettier" },
       json = { "prettier" },
       css = { "prettier" },
       scss = { "prettier" },

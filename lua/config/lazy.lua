@@ -30,4 +30,7 @@ require("lazy").setup({
   -- colorscheme that will be used when installing plugins.
   install = { colorscheme = { "habamax" } },
   checker = { enabled = false },
+  -- pin every plugin (including lazy.nvim itself) to its locked commit;
+  -- `:Lazy update` becomes a no-op unless a plugin is explicitly unpinned
+  defaults = { pin = true },
 })
