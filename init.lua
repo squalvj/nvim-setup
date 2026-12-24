@@ -195,4 +195,3 @@ vim.o.foldenable = true
 
 -- Theme
 -- vim.cmd.colorscheme("catppuccin-macchiato")
-
